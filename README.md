@@ -3,7 +3,6 @@
 Aplicación web de inteligencia de negocios que responde: **¿qué categorías de libros debería priorizar una librería en línea para surtir su catálogo?**
 Reutiliza el ETL del «Reto ETL: dos fuentes, una decisión» (web scraping de [books.toscrape.com](https://books.toscrape.com/) + JSON de Open Library, cargado en PostgreSQL).
 
-**Video de demostración:** _PEGAR_ENLACE_
 
 ## Problema, audiencia y objetivo
 - **Audiencia:** encargado de compras y catálogo de una librería en línea.
