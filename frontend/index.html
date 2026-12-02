@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BiblioPrioriza · ¿Qué categorías surtir?</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <div>
+    <h1>BiblioPrioriza</h1>
+    <p>¿Qué categorías de libros conviene priorizar para surtir la librería?</p>
+  </div>
+  <div class="actualizacion">
+    <span id="actualizado">Datos: —</span>
+    <button id="btn-actualizar" class="sec">Actualizar datos</button>
+  </div>
+</header>
+
+<section class="filtros" aria-label="Filtros">
+  <label>Escenario<select id="f-escenario"></select></label>
+  <label>Categoría<select id="f-categoria"><option value="">Todas</option></select></label>
+  <label>Estado<select id="f-estado">
+    <option value="todas">Todas</option><option value="priorizadas">Priorizadas</option>
+    <option value="no_priorizadas">No priorizadas</option><option value="no_evaluables">No evaluables</option></select></label>
+  <label>Precio medio máx. (£)<input id="f-precio" type="number" min="0" step="1" placeholder="sin límite"></label>
+  <label>Valoración mín. (★)<input id="f-rating" type="number" min="0" max="5" step="0.1" placeholder="sin límite"></label>
+  <label>Libros mín.<input id="f-libros" type="number" min="0" step="1" placeholder="sin límite"></label>
+  <button id="btn-reset">Restablecer</button>
+</section>
+<div id="activos" class="activos"></div>
+<div id="aviso" class="aviso" role="status" hidden></div>
+
+<main id="contenido">
+  <section class="kpis" id="kpis"></section>
+  <p id="situacion" class="situacion"></p>
+
+  <section class="panel simulador">
+    <h2>Simulador de decisiones</h2>
+    <p class="ayuda">Mueva los umbrales: indicadores, gráficos y tabla se recalculan sin modificar la base de datos.</p>
+    <div class="controles">
+      <label>Índice de valor mínimo
+        <input id="s-valor-r" type="range" min="0" step="0.01"><input id="s-valor" type="number" min="0" step="0.01"></label>
+      <label>Obras mínimas en Open Library
+        <input id="s-obras-r" type="range" min="0" max="1000"><input id="s-obras" type="number" min="0" step="100"></label>
+      <button id="btn-orig" class="sec">Volver a los umbrales originales</button>
+    </div>
+    <div id="s-resultado" class="s-resultado"></div>
+  </section>
+
+  <div id="vacio" class="panel vacio" hidden>
+    <h2>Ninguna categoría cumple la selección</h2>
+    <p>Amplíe los filtros o pulse «Restablecer».</p>
+  </div>
+
+  <div id="graficos" class="rejilla">
+    <section class="panel">
+      <h2>Ranking por índice de valor</h2>
+      <p class="ayuda">¿Qué categorías ofrecen más estrellas por cada £10? Máximo 15 categorías evaluables. Clic en una barra para ver el detalle.</p>
+      <div id="g-ranking" class="grafico alto"></div>
+    </section>
+    <section class="panel">
+      <h2>Oferta editorial vs. valor percibido</h2>
+      <p class="ayuda">¿Cuál de las dos condiciones deja fuera a cada categoría? Arriba a la derecha: cumple ambas.</p>
+      <div id="g-dispersion" class="grafico alto"></div>
+    </section>
+  </div>
+
+  <section class="panel">
+    <div class="titulo-fila">
+      <h2>Comparación de escenarios</h2>
+      <label>Comparar base con <select id="c-variante">
+        <option value="cambia_decision">Cambio que altera la decisión</option>
+        <option value="duplicado_conserva">Duplicado que conserva la decisión</option></select></label>
+    </div>
+    <p class="ayuda">Todas las categorías, con los umbrales originales (no aplica filtros ni simulador). Los escenarios son variantes independientes: no se suman.</p>
+    <div id="c-resumen" class="c-resumen"></div>
+    <p id="c-conclusion" class="situacion"></p>
+    <div id="g-comparacion" class="grafico"></div>
+    <div class="scroll"><table id="c-tabla"></table></div>
+  </section>
+
+  <section class="panel">
+    <h2>Detalle y priorización</h2>
+    <p class="ayuda">Una fila = una categoría en el escenario activo. Clic en una fila para bajar a sus libros (drill-down).</p>
+    <div class="scroll"><table id="tabla"></table></div>
+  </section>
+
+  <section class="panel" id="detalle" hidden>
+    <div class="titulo-fila">
+      <h2 id="d-titulo"></h2>
+      <button id="btn-volver" class="sec">← Volver a la vista general</button>
+    </div>
+    <p id="d-resumen" class="ayuda"></p>
+    <h3>¿Cómo se reparten las valoraciones de sus libros?</h3>
+    <div id="g-detalle" class="grafico bajo"></div>
+    <div class="scroll"><table id="d-tabla"></table></div>
+  </section>
+
+  <footer>Fuentes: books.toscrape.com (sitio ficticio de práctica) y Open Library. Datos integrados en PostgreSQL. Análisis descriptivo.</footer>
+</main>
+<script src="vendor/echarts.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

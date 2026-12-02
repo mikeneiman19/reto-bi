@@ -1,0 +1,46 @@
+x-pg: &pg
+  PGHOST: db
+  PGPORT: "5432"
+  PGUSER: postgres
+  PGDATABASE: etl_reto
+  PGPASSWORD: ${PGPASSWORD:?Cree el archivo .env a partir de .env.example}
+
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: etl_reto
+      POSTGRES_PASSWORD: ${PGPASSWORD:?Cree el archivo .env a partir de .env.example}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./database:/database:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d etl_reto"]
+      interval: 3s
+      retries: 20
+
+  # Ejecuta el notebook del ETL (descarga la primera vez, luego usa las copias locales) y termina.
+  etl:
+    build: .
+    environment: *pg
+    volumes:
+      - ./etl:/app/etl
+    working_dir: /app/etl
+    command: jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=1200 reto_etl.ipynb
+    depends_on:
+      db: { condition: service_healthy }
+
+  web:
+    build: .
+    environment: *pg
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./docs:/app/docs
+      - ./database:/app/database
+    depends_on:
+      db: { condition: service_healthy }
+      etl: { condition: service_completed_successfully }
+
+volumes:
+  pgdata:

@@ -1,0 +1,1 @@
+Esta carpeta se llena sola al ejecutar el notebook con internet (ETL_ONLINE=1): aqui quedan las copias locales de los HTML y del JSON originales.
